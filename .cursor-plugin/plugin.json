@@ -1,0 +1,18 @@
+{
+  "name": "yoagent",
+  "displayName": "YoAgent Mail",
+  "version": "1.0.0",
+  "description": "Email inboxes your AI agent runs: receive, search, reply and send on your own domain or yoagent.email.",
+  "author": {
+    "name": "YoAgent",
+    "email": "support@yoagent.dev"
+  },
+  "homepage": "https://docs.yoagent.dev/start/quickstart-mcp",
+  "repository": "https://github.com/yoagent/yoagent-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["email", "inbox", "mail", "smtp", "testing", "otp", "webhooks", "mcp"],
+  "category": "integrations",
+  "tags": ["email", "inbox", "mcp", "testing"],
+  "mcpServers": "./mcp.json"
+}
