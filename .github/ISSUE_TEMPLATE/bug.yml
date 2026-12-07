@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in YoAgent does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Do not paste email contents, addresses, API keys or tokens.
+        Anything private — your account or your mail — goes to [yoagent.dev/contact](https://yoagent.dev/contact#private).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Claude Code
+        - Claude (claude.ai or Desktop)
+        - ChatGPT
+        - Cursor
+        - Codex
+        - VS Code
+        - Antigravity
+        - Another MCP client
+        - REST API
+        - Dashboard
+        - Website or docs
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What did you do?
+      description: The steps, the tool or request, what you asked the agent.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened instead?
+      description: The error or what you saw.
+    validations:
+      required: true

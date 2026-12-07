@@ -86,6 +86,14 @@ in `Authorization: Bearer <api key>` if it has no OAuth.
 Ask your agent: *"Create a YoAgent inbox, sign up on my staging site with it, wait for the confirmation email and open
 its link."* It uses `create_inbox`, `wait_for_message` and `extract_links`.
 
+## Feedback
+
+Everything here is public: do not paste email contents, addresses, API keys or tokens.
+
+- **A bug:** [open an issue](https://github.com/yoagent/yoagent-mcp/issues/new?template=bug.yml).
+- **An idea or a question:** [Discussions](https://github.com/yoagent/yoagent-mcp/discussions).
+- **Anything private** (your account or your mail): [yoagent.dev/contact](https://yoagent.dev/contact#private).
+
 ## License
 
 The files in this repository: MIT. The YoAgent service: [Terms of Service](https://yoagent.dev/terms).
