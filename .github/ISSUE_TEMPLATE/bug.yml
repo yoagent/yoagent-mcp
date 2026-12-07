@@ -23,8 +23,6 @@ body:
         - REST API
         - Dashboard
         - Website or docs
-    validations:
-      required: true
   - type: textarea
     id: did
     attributes:
