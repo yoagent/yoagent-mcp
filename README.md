@@ -92,11 +92,19 @@ its link."* It uses `create_inbox`, `wait_for_message` and `extract_links`.
 
 ## Forms
 
-Ask your agent: *"Make a contact form with an email and a message, publish it and give me the code for my site."* It
-uses `create_form` and `publish_form`; `list_submissions` and `get_submission` read the answers. Or build the form in
-the [dashboard](https://dashboard.yoagent.dev).
+A form builder: make a form, put it on your site or send its link, and read what people answered. For contact and
+support forms, surveys, sign-ups, bug reports. Twelve field types, several pages, spam protection. The Free plan has 3
+forms and 100 submissions a month.
 
-`<key>` below is the last part of the form's link, `https://dashboard.yoagent.dev/f/<key>`.
+1. **Build** the form in the [dashboard](https://dashboard.yoagent.dev) (**Forms → New form**), or ask your agent:
+   *"Make a contact form with an email and a message, and publish it."* It uses `create_form` and `publish_form`.
+2. **Publish** it and share its link, `https://dashboard.yoagent.dev/f/<key>`, or put it on your site with the code
+   below: in the page, in a popup or in a side panel.
+3. **Read the answers** in the dashboard, as CSV, in one of your YoAgent inboxes, or let your agent read them with
+   `list_submissions` and `get_submission`.
+
+`<key>` in the code is the last part of the form's link. Step by step:
+[Build a form](https://docs.yoagent.dev/forms/build-a-form).
 
 ### HTML
 
@@ -137,8 +145,7 @@ import { PopupButton, SliderButton, Widget } from "yoagent/forms/react";
 ```
 
 Every option, event and method: [Popup, JavaScript and React](https://docs.yoagent.dev/forms/javascript-and-react).
-Building a form: [docs](https://docs.yoagent.dev/forms/build-a-form). The package:
-[yoagent on npm](https://www.npmjs.com/package/yoagent).
+The package: [yoagent on npm](https://www.npmjs.com/package/yoagent).
 
 ## Feedback
 
