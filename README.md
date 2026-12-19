@@ -1,12 +1,16 @@
-# YoAgent Mail — MCP server
+# YoAgent — email inboxes and forms for AI agents
 
 <img src="assets/logo-400.png" alt="YoAgent" width="64" align="right">
 
 Email inboxes your AI agent runs: receive, search, reply and send on your own domain or yoagent.email, with signed
-webhooks and tools for sign-up tests (`wait_for_message`, `extract_codes`, `extract_links`).
+webhooks and tools for sign-up tests (`wait_for_message`, `extract_codes`, `extract_links`). And forms for your site:
+your agent builds and publishes them and reads what people sent, on the same MCP server.
 
 YoAgent is a hosted service. This repository holds only how to connect to it (the client configs, the Cursor plugin
 and the logo); the server itself is not in it.
+
+[Connect](#connect) · [Forms](#forms) · [Docs](https://docs.yoagent.dev) ·
+[npm](https://www.npmjs.com/package/yoagent) · [Feedback](#feedback)
 
 - **Server:** `https://api.yoagent.dev/mcp/mail` (Streamable HTTP)
 - **Sign-in:** OAuth in the browser — the first sign-in creates a free account, no key to copy; or an API key in the
@@ -85,6 +89,56 @@ in `Authorization: Bearer <api key>` if it has no OAuth.
 
 Ask your agent: *"Create a YoAgent inbox, sign up on my staging site with it, wait for the confirmation email and open
 its link."* It uses `create_inbox`, `wait_for_message` and `extract_links`.
+
+## Forms
+
+Ask your agent: *"Make a contact form with an email and a message, publish it and give me the code for my site."* It
+uses `create_form` and `publish_form`; `list_submissions` and `get_submission` read the answers. Or build the form in
+the [dashboard](https://dashboard.yoagent.dev).
+
+`<key>` below is the last part of the form's link, `https://dashboard.yoagent.dev/f/<key>`.
+
+### HTML
+
+```html
+<!-- The form in the page -->
+<div data-yoagent-form="<key>"></div>
+
+<!-- Or a button that opens it in a popup -->
+<button data-yoagent-popup="<key>">Contact us</button>
+
+<script src="https://dashboard.yoagent.dev/embed.js" referrerpolicy="no-referrer" async></script>
+```
+
+### JavaScript
+
+```bash
+npm install yoagent
+```
+
+```js
+import { createPopup } from "yoagent/forms";
+
+const popup = createPopup("<key>", {
+  prefill: { email: "ada@example.com" },
+  onSubmit: ({ submissionId }) => console.log("Sent", submissionId),
+});
+document.querySelector("#contact").addEventListener("click", popup.open);
+```
+
+### React
+
+```tsx
+import { PopupButton, SliderButton, Widget } from "yoagent/forms/react";
+
+<Widget formKey="<key>" />
+<PopupButton formKey="<key>">Contact us</PopupButton>
+<SliderButton formKey="<key>" position="left">Feedback</SliderButton>
+```
+
+Every option, event and method: [Popup, JavaScript and React](https://docs.yoagent.dev/forms/javascript-and-react).
+Building a form: [docs](https://docs.yoagent.dev/forms/build-a-form). The package:
+[yoagent on npm](https://www.npmjs.com/package/yoagent).
 
 ## Feedback
 
