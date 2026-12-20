@@ -98,9 +98,12 @@ forms and 100 submissions a month.
 
 1. **Build** the form in the [dashboard](https://dashboard.yoagent.dev) (**Forms → New form**), or ask your agent:
    *"Make a contact form with an email and a message, and publish it."* It uses `create_form` and `publish_form`.
-2. **Publish** it and share its link, `https://forms.yoagent.dev/f/<key>`, or put it on your site with the code
-   below: in the page, in a popup or in a side panel.
-3. **Read the answers** in the dashboard, as CSV, in one of your YoAgent inboxes, or let your agent read them with
+2. **Choose how it looks** in the **Theme** tab: eight ready themes, then your own colors, borders, background, logo and
+   pictures.
+3. **Publish** it and share its link, `https://forms.yoagent.dev/f/<key>`, or put it on your site with the code
+   below. In the **Share** tab you choose how it stands there: in the page, in a popup, in a side panel, or opened by a
+   tab at the side of the page or a round button in its corner.
+4. **Read the answers** in the dashboard, as CSV, in one of your YoAgent inboxes, or let your agent read them with
    `list_submissions` and `get_submission`.
 
 `<key>` in the code is the last part of the form's link. Step by step:
@@ -109,10 +112,10 @@ forms and 100 submissions a month.
 ### HTML
 
 ```html
-<!-- The form in the page -->
-<div data-yoagent-form="<key>"></div>
+<!-- The form as you chose in the Share tab; change it there, your page stays the same -->
+<div data-yoagent-embed="<key>"></div>
 
-<!-- Or a button that opens it in a popup -->
+<!-- Or a button of your own that opens it in a popup -->
 <button data-yoagent-popup="<key>">Contact us</button>
 
 <script src="https://forms.yoagent.dev/embed.js" referrerpolicy="no-referrer" async></script>
@@ -137,14 +140,18 @@ document.querySelector("#contact").addEventListener("click", popup.open);
 ### React
 
 ```tsx
-import { PopupButton, SliderButton, Widget } from "yoagent/forms/react";
+import { Embed, PopupButton, Sidetab } from "yoagent/forms/react";
 
-<Widget formKey="<key>" />
+// The form as you chose in the Share tab
+<Embed formKey="<key>" />
+
+// Or one way, set in your code
 <PopupButton formKey="<key>">Contact us</PopupButton>
-<SliderButton formKey="<key>" position="left">Feedback</SliderButton>
+<Sidetab formKey="<key>" buttonText="Feedback" />
 ```
 
-Every option, event and method: [Popup, JavaScript and React](https://docs.yoagent.dev/forms/javascript-and-react).
+There are `Widget`, `SliderButton` and `Popover` too. Every option, event and method:
+[Popup, JavaScript and React](https://docs.yoagent.dev/forms/javascript-and-react).
 The package: [yoagent on npm](https://www.npmjs.com/package/yoagent).
 
 ## Feedback
