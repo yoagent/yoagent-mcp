@@ -98,7 +98,7 @@ forms and 100 submissions a month.
 
 1. **Build** the form in the [dashboard](https://dashboard.yoagent.dev) (**Forms → New form**), or ask your agent:
    *"Make a contact form with an email and a message, and publish it."* It uses `create_form` and `publish_form`.
-2. **Publish** it and share its link, `https://dashboard.yoagent.dev/f/<key>`, or put it on your site with the code
+2. **Publish** it and share its link, `https://forms.yoagent.dev/f/<key>`, or put it on your site with the code
    below: in the page, in a popup or in a side panel.
 3. **Read the answers** in the dashboard, as CSV, in one of your YoAgent inboxes, or let your agent read them with
    `list_submissions` and `get_submission`.
@@ -115,7 +115,7 @@ forms and 100 submissions a month.
 <!-- Or a button that opens it in a popup -->
 <button data-yoagent-popup="<key>">Contact us</button>
 
-<script src="https://dashboard.yoagent.dev/embed.js" referrerpolicy="no-referrer" async></script>
+<script src="https://forms.yoagent.dev/embed.js" referrerpolicy="no-referrer" async></script>
 ```
 
 ### JavaScript
